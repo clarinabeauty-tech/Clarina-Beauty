@@ -131,20 +131,23 @@
       const msg = encodeURIComponent('Assalam o Alaikum CLARINA Beauty! Please notify me when your Cosmetics collection launches.');
       $('comingSoonWhatsappBtn').href = `https://wa.me/${w1}?text=${msg}`;
     }
+    const hairConsultMsg = encodeURIComponent(
+      'Assalam o Alaikum CLARINA Beauty! Mujhe apne hair problem (hair fall / dryness / dandruff / weak roots) ke liye sahi Hair Care Oil chahiye. Please guide karein aur order book karein.'
+    );
+    if ($('hairConsultWhatsappBtn')) {
+      $('hairConsultWhatsappBtn').href = `https://wa.me/${w1}?text=${hairConsultMsg}`;
+    }
+    if ($('floatingWhatsappBtn')) {
+      $('floatingWhatsappBtn').href = `https://wa.me/${w1}?text=${hairConsultMsg}`;
+    }
   }
 
   function updateCategoryCounts() {
     const hairCount = state.products.filter((p) => matchesCategory(p, 'Hair Care')).length;
-    const skinCount = state.products.filter((p) => matchesCategory(p, 'Skin Care')).length;
     const cosmeticsCount = state.products.filter((p) => matchesCategory(p, 'Cosmetics')).length;
 
     if ($('countHairCare')) {
       $('countHairCare').textContent = `${hairCount} Product${hairCount === 1 ? '' : 's'}`;
-    }
-    if ($('countSkinCare')) {
-      $('countSkinCare').textContent = skinCount
-        ? `${skinCount} Product${skinCount === 1 ? '' : 's'}`
-        : 'Coming Soon';
     }
     if ($('countCosmetics')) {
       $('countCosmetics').textContent = cosmeticsCount

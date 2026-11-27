@@ -352,14 +352,14 @@ body {
   background: #fff;
 }
 
-/* Categories: Hair Care, Skin Care & Cosmetics */
+/* Categories: Hair Care & Cosmetics */
 .categories-section {
   padding: 32px 0 28px;
 }
 
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
@@ -899,8 +899,8 @@ body {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 26px;
 }
 
 .empty-catalog {
@@ -915,7 +915,7 @@ body {
 .product-card {
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -934,13 +934,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 8px;
   cursor: pointer;
 }
 
 .product-card-img img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -1716,6 +1716,113 @@ body {
   color: var(--text);
 }
 
+.site-footer a.footer-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+  transition: background 0.18s, transform 0.15s;
+}
+
+.site-footer a.footer-whatsapp-btn:hover {
+  background: #16a34a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Hair Problem Consultation Box */
+.hair-consult-box {
+  margin-top: 34px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid #bbf7d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hair-consult-text {
+  max-width: 640px;
+}
+
+.hair-consult-badge {
+  display: inline-block;
+  background: #16a34a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hair-consult-text h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.hair-consult-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #166534;
+  line-height: 1.55;
+}
+
+.hair-consult-btn {
+  background: #25d366;
+  color: #fff;
+  padding: 13px 22px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+  white-space: nowrap;
+}
+
+.hair-consult-btn:hover {
+  background: #16a34a;
+  color: #fff;
+}
+
+/* Floating WhatsApp Button */
+.floating-wa-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.36);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.floating-wa-btn:hover {
+  background: #16a34a;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 .footer-bottom {
   border-top: 1px solid var(--border);
   text-align: center;
@@ -1800,7 +1907,7 @@ body {
     padding: 8px 11px;
   }
 
-  /* Hero: full edge-to-edge left-to-right & bigger on mobile */
+  /* Hero: full edge-to-edge left-to-right & 100% visible uncropped on mobile */
   .hero-section {
     padding: 0 0 10px;
   }
@@ -1813,27 +1920,28 @@ body {
   }
   .hero-slide img {
     width: 100%;
-    min-height: 290px;
-    height: 64vw;
-    max-height: 440px;
-    object-fit: cover;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    display: block;
   }
   .hero-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
   }
   .hero-arrow.prev {
-    left: 10px;
+    left: 8px;
   }
   .hero-arrow.next {
-    right: 10px;
+    right: 8px;
   }
   .hero-dots {
-    bottom: 10px;
+    bottom: 8px;
   }
 
-  /* Categories on mobile (2 cols + 3rd full width) */
+  /* 2 Categories side-by-side on mobile */
   .categories-section {
     padding: 20px 0 18px;
   }
@@ -1847,9 +1955,6 @@ body {
   .categories-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-  }
-  .category-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
   .category-card {
     border-radius: 12px;
@@ -1874,7 +1979,7 @@ body {
     flex-shrink: 0;
   }
 
-  /* Catalog 2-col responsive grid on mobile */
+  /* Catalog large full-width product cards on mobile */
   .catalog-section {
     padding: 28px 0 44px;
   }
@@ -1890,43 +1995,56 @@ body {
     font-size: 12.5px;
   }
   .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
   .product-card {
-    border-radius: 12px;
+    border-radius: 14px;
   }
   .product-card-img {
-    padding: 12px;
+    padding: 8px;
+    aspect-ratio: 1 / 1;
   }
   .product-card-body {
-    padding: 12px;
+    padding: 16px;
   }
   .product-card-cat {
-    font-size: 10px;
+    font-size: 11px;
   }
   .product-card-title {
-    font-size: 13.5px;
-    margin: 3px 0 6px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 17px;
+    margin: 4px 0 8px;
   }
   .product-card-price {
-    margin-bottom: 10px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
-    gap: 4px 6px;
+    gap: 6px 8px;
   }
   .product-card-price strong {
-    font-size: 14.5px;
+    font-size: 18px;
   }
   .product-card-price .price-compare {
-    font-size: 11.5px;
+    font-size: 13.5px;
   }
   .product-card .btn {
-    padding: 9px 10px;
-    font-size: 12.5px;
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .hair-consult-box {
+    margin-top: 24px;
+    padding: 20px 18px;
+  }
+  .hair-consult-text h3 {
+    font-size: 18px;
+  }
+  .hair-consult-btn {
+    width: 100%;
+  }
+  .floating-wa-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
 
   /* Full-screen / mobile-sheet Product Modal */
