@@ -21,10 +21,13 @@
       <p>Sign in to manage orders, products, banners &amp; store settings.</p>
       <form id="loginForm">
         <div class="form-group">
+          <label for="adminEmailInput">Admin Email</label>
+          <input type="email" id="adminEmailInput" placeholder="Enter admin email" required />
+        </div>
+        <div class="form-group">
           <label for="adminPasswordInput">Admin Password</label>
           <input type="password" id="adminPasswordInput" placeholder="Enter admin password" required />
         </div>
-        <div class="form-hint">Default password: <code>clarina123</code> (changeable in Settings)</div>
         <div id="loginError" class="alert-error hidden"></div>
         <button type="submit" class="btn btn-primary btn-full">Sign In to Admin</button>
       </form>

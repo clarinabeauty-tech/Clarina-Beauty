@@ -517,7 +517,10 @@
         const res = await fetch('/api/admin/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: $('adminPasswordInput').value })
+          body: JSON.stringify({
+            email: $('adminEmailInput').value.trim(),
+            password: $('adminPasswordInput').value
+          })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Login failed');

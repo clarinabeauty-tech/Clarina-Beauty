@@ -62,7 +62,8 @@ function getDefaultData() {
       whatsappPrimary: '03040007365',
       whatsappSecondary: '03210007365',
       supportEmail: 'orders@clarina.store',
-      adminPassword: 'clarina123'
+      adminEmail: 'clarinabeauty@gmail.com',
+      adminPassword: 'clarina123987@'
     },
     banners: [
       {
@@ -309,8 +310,26 @@ async function getConfig() {
     };
   }
   await ensureFirestoreSeeded(fb.db);
-  const snap = await fb.db.collection('store_config').doc('main').get();
-  return snap.data();
+  const configRef = fb.db.collection('store_config').doc('main');
+  const snap = await configRef.get();
+  const data = snap.data();
+
+  // Upgrade initial legacy default credentials once in existing Firestore docs
+  if (
+    data &&
+    data.settings &&
+    data.settings.adminPassword === 'clarina123' &&
+    !data.settings.adminEmail
+  ) {
+    const updatedSettings = {
+      ...data.settings,
+      adminEmail: 'clarinabeauty@gmail.com',
+      adminPassword: 'clarina123987@'
+    };
+    await configRef.update({ settings: updatedSettings });
+    data.settings = updatedSettings;
+  }
+  return data;
 }
 
 async function getAllProducts() {
@@ -496,7 +515,7 @@ app.get('/admin', (_req, res) => {
 app.get('/api/store', async (_req, res, next) => {
   try {
     const [config, products] = await Promise.all([getConfig(), getAllProducts()]);
-    const { adminPassword, ...publicSettings } = config.settings;
+    const { adminPassword, adminEmail, ...publicSettings } = config.settings;
     res.json({
       settings: publicSettings,
       banners: (config.banners || []).filter((b) => b.active !== false),
@@ -744,10 +763,15 @@ app.get('/api/orders/track', async (req, res, next) => {
 
 app.post('/api/admin/login', async (req, res, next) => {
   try {
-    const { password } = req.body || {};
+    const { email, password } = req.body || {};
     const config = await getConfig();
-    if (!password || password !== config.settings.adminPassword) {
-      return res.status(401).json({ error: 'Invalid admin password.' });
+    const expectedEmail = String(config.settings.adminEmail || 'clarinabeauty@gmail.com')
+      .trim()
+      .toLowerCase();
+    const providedEmail = String(email || '').trim().toLowerCase();
+
+    if (!providedEmail || providedEmail !== expectedEmail || !password || password !== config.settings.adminPassword) {
+      return res.status(401).json({ error: 'Invalid admin email or password.' });
     }
     const token = createAdminToken(config.settings.adminPassword);
     res.json({ token, storeName: config.settings.storeName });
@@ -778,7 +802,7 @@ app.get('/api/admin/dashboard', requireAdmin, async (_req, res, next) => {
     const deliveredOrders = orders.filter((o) => o.status === 'Delivered').length;
     const lowStockProducts = products.filter((p) => p.stock <= 5).length;
 
-    const { adminPassword, ...safeSettings } = config.settings;
+    const { adminPassword, adminEmail, ...safeSettings } = config.settings;
 
     res.json({
       stats: {
@@ -1177,7 +1201,7 @@ app.put('/api/admin/settings', requireAdmin, async (req, res, next) => {
       updatedBanners = store.banners;
     }
 
-    const { adminPassword, ...safeSettings } = settings;
+    const { adminPassword, adminEmail, ...safeSettings } = settings;
     res.json({ settings: safeSettings, banners: updatedBanners });
   } catch (err) {
     next(err);
