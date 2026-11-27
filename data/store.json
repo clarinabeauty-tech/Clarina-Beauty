@@ -1,0 +1,105 @@
+{
+  "settings": {
+    "storeName": "CLARINA Beauty",
+    "tagline": "Natural Beauty, Reimagined",
+    "announcement": "Free Home Delivery All Over Pakistan on Orders Over Rs. 3,000 | Cash on Delivery Available | 100% Original Turkish Formula",
+    "currency": "Rs.",
+    "deliveryFee": 200,
+    "freeShippingThreshold": 3000,
+    "whatsappPrimary": "03040007365",
+    "whatsappSecondary": "03210007365",
+    "supportEmail": "orders@clarina.store",
+    "adminPassword": "clarina123"
+  },
+  "banners": [
+    {
+      "id": "banner-1",
+      "image": "/imges/bananer 1.jpg",
+      "title": "Turkey's No. 1 Natural Hair Care Oil",
+      "subtitle": "In collaboration with Mecitefendi — 100% Natural, Rich in Vitamin E & Promotes Hair Growth. Now in Pakistan!",
+      "ctaText": "SHOP NOW",
+      "targetProductId": "prod-1",
+      "active": true
+    },
+    {
+      "id": "banner-2",
+      "image": "/imges/banaer2.jpg",
+      "title": "Natural Beauty, Reimagined",
+      "subtitle": "Discover our premium Turkish skincare, hair care & cosmetics collection.",
+      "ctaText": "EXPLORE COLLECTION",
+      "targetProductId": "prod-1",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "title": "Mecitefendi 100% Natural Hair Care Oil (Saç Bakım Kürü)",
+      "urduTitle": "مسیٹ فنڈی بالوں کا بہترین علاج — 100% قدرتی فارمولا",
+      "subtitle": "Enriched with Vitamin E • Paraben-Free Turkish Formula • 200ml",
+      "brand": "Mecitefendi × CLARINA Beauty",
+      "origin": "Made in Turkey",
+      "category": "Hair Care",
+      "sku": "MCF-HCO-001",
+      "price": 2500,
+      "compareAtPrice": 4000,
+      "stock": 50,
+      "active": true,
+      "featured": true,
+      "rating": 4.9,
+      "reviewCount": 142,
+      "badges": [
+        "100% Natural",
+        "Made in Turkey",
+        "Rich in Vitamin E",
+        "Paraben Free"
+      ],
+      "images": [
+        "/imges/product 1.jpg",
+        "/imges/product 1 (2).jpeg",
+        "/imges/product 1 (3).png"
+      ],
+      "shortDescription": "Turkey's No. 1 Natural Hair Care Cure (%100 Doğal Saç Bakım Kürü) enriched with Vitamin E. Developed with a paraben-free botanical formula to strengthen hair roots, boost natural hair growth, repair dry & broken strands, and deliver silky shine from the very first week.",
+      "description": "Discover the secret behind strong, thick, and radiant hair with Mecitefendi 100% Natural Hair Care Oil, brought to Pakistan exclusively by CLARINA Beauty.\n\nCrafted in Turkey under the advanced 'Geliştirilmiş Formül' (Enhanced Formula), this 100% natural, paraben-free hair care cure is deeply enriched with Vitamin E and nourishing botanical oils. It penetrates directly into hair follicles to stop hair fall, awaken dormant roots, repair split ends and dryness, and shield your hair against daily heat and environmental damage.\n\nSuitable for both men and women and safe for all hair types—including color-treated, dry, brittle, and thinning hair.",
+      "benefits": [
+        {
+          "en": "Strengthens hair roots & reduces hair fall",
+          "ur": "بالوں کی جڑوں کو مضبوط بنائے"
+        },
+        {
+          "en": "Promotes faster, thicker & healthier hair growth",
+          "ur": "بالوں کی افزائش میں مدد دے"
+        },
+        {
+          "en": "Restores natural silky shine & softness",
+          "ur": "بالوں کو قدرتی چمک دے"
+        },
+        {
+          "en": "Repairs damaged, split & dry hair strands",
+          "ur": "ٹوٹے اور خشک بالوں کو ٹھیک کرے"
+        },
+        {
+          "en": "Protects hair from heat & environmental damage",
+          "ur": "بالوں کو نقصان سے بچائے"
+        }
+      ],
+      "howToUse": [
+        "Take a generous amount of Mecitefendi Natural Hair Care Oil into your palm.",
+        "Gently massage into your scalp using circular fingertips motion for 5–7 minutes to stimulate blood circulation.",
+        "Spread evenly along the length and tips of your hair.",
+        "Leave on for at least 1–2 hours (or overnight for deep conditioning), then wash off with a mild shampoo.",
+        "Use 2–3 times a week for visibly stronger, longer, and shinier hair."
+      ],
+      "specs": {
+        "Brand": "Mecitefendi (Official Collaboration with CLARINA Beauty)",
+        "Origin": "Made in Turkey",
+        "Formula": "100% Natural • Paraben Free (Paraben İçermez)",
+        "KeyIngredient": "Vitamin E Enriched Botanical Cure",
+        "NetVolume": "200 ml Sealed Bottle + Original Box",
+        "Delivery": "Home Delivery All Over Pakistan (Cash on Delivery)"
+      }
+    }
+  ],
+  "orders": [],
+  "nextOrderNumber": 1001
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLARINA Admin Panel — Orders &amp; Store Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Admin Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="/imges/logo.jpeg" alt="CLARINA" class="login-logo" />
+      <h1>CLARINA Admin Panel</h1>
+      <p>Sign in to manage orders, products, banners &amp; store settings.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPasswordInput">Admin Password</label>
+          <input type="password" id="adminPasswordInput" placeholder="Enter admin password" required />
+        </div>
+        <div class="form-hint">Default password: <code>clarina123</code> (changeable in Settings)</div>
+        <div id="loginError" class="alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Admin</button>
+      </form>
+      <a href="/" class="back-store-link">&larr; Back to Live Storefront</a>
+    </div>
+  </div>
+
+  <!-- Main Admin Workspace -->
+  <div id="adminWorkspace" class="admin-layout hidden">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="/imges/logo.jpeg" alt="CLARINA" />
+        <span>Store Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="orders">
+          <span>Orders</span>
+          <span class="nav-badge hidden" id="pendingOrdersBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="products">
+          <span>Products</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span>Banners &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="btn btn-outline btn-full">View Live Store &#8599;</a>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-full">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="viewTitle">Dashboard</h2>
+          <small id="lastSyncedText">Live sync active</small>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline" id="refreshDataBtn">&#8635; Refresh</button>
+          <button type="button" class="btn btn-primary" id="quickAddProductBtn">+ Add Product</button>
+        </div>
+      </header>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="admin-view">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h3>Recent Incoming Orders</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="goAllOrdersBtn">Manage All Orders</button>
+          </div>
+          <div class="table-wrap" id="recentOrdersTable"></div>
+        </div>
+      </section>
+
+      <!-- View: Orders -->
+      <section id="view-orders" class="admin-view hidden">
+        <div class="panel-card">
+          <div class="orders-toolbar">
+            <div class="status-tabs" id="orderStatusTabs">
+              <button type="button" class="tab-pill active" data-status="All">All</button>
+              <button type="button" class="tab-pill" data-status="Pending">Pending</button>
+              <button type="button" class="tab-pill" data-status="Confirmed">Confirmed</button>
+              <button type="button" class="tab-pill" data-status="Packed">Packed</button>
+              <button type="button" class="tab-pill" data-status="Shipped">Shipped</button>
+              <button type="button" class="tab-pill" data-status="Delivered">Delivered</button>
+              <button type="button" class="tab-pill" data-status="Cancelled">Cancelled</button>
+            </div>
+            <input
+              type="search"
+              id="orderSearchInput"
+              class="search-input"
+              placeholder="Search Order ID, name, phone, city..."
+            />
+          </div>
+          <div class="table-wrap" id="allOrdersTable"></div>
+        </div>
+      </section>
+
+      <!-- View: Products -->
+      <section id="view-products" class="admin-view hidden">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h3>Catalog Products</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="addProductBtn">+ Add New Product</button>
+          </div>
+          <div class="table-wrap" id="productsTable"></div>
+        </div>
+      </section>
+
+      <!-- View: Settings & Banners -->
+      <section id="view-settings" class="admin-view hidden">
+        <form id="settingsForm" class="panel-card settings-form">
+          <h3>Store &amp; Delivery Settings</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="setStoreName">Store Name</label>
+              <input type="text" id="setStoreName" required />
+            </div>
+            <div class="form-group">
+              <label for="setTagline">Tagline</label>
+              <input type="text" id="setTagline" />
+            </div>
+            <div class="form-group">
+              <label for="setDeliveryFee">Delivery Fee (PKR)</label>
+              <input type="number" id="setDeliveryFee" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="setFreeThreshold">Free Shipping Threshold (PKR)</label>
+              <input type="number" id="setFreeThreshold" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="setWhatsapp1">Primary WhatsApp</label>
+              <input type="text" id="setWhatsapp1" />
+            </div>
+            <div class="form-group">
+              <label for="setWhatsapp2">Secondary WhatsApp</label>
+              <input type="text" id="setWhatsapp2" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setAnnouncement">Top Announcement Bar Text</label>
+            <input type="text" id="setAnnouncement" />
+          </div>
+
+          <div class="form-group">
+            <label for="setNewPassword">Change Admin Password (leave blank to keep current)</label>
+            <input type="password" id="setNewPassword" placeholder="Minimum 4 characters" />
+          </div>
+
+          <h3 style="margin-top:22px;">Storefront Hero Banners</h3>
+          <div id="bannersList" class="banners-admin-list"></div>
+
+          <div style="margin-top:18px;">
+            <button type="submit" class="btn btn-primary">Save Settings &amp; Banners</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div id="orderModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">Order Details</h3>
+        <button type="button" class="close-btn" id="closeOrderModal">&times;</button>
+      </div>
+      <div class="modal-body" id="orderModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="productModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button type="button" class="close-btn" id="closeProductModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm">
+          <input type="hidden" id="prodId" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prodTitle">Product Title *</label>
+              <input type="text" id="prodTitle" required />
+            </div>
+            <div class="form-group">
+              <label for="prodUrduTitle">Urdu Title (Optional)</label>
+              <input type="text" id="prodUrduTitle" />
+            </div>
+            <div class="form-group">
+              <label for="prodBrand">Brand</label>
+              <input type="text" id="prodBrand" placeholder="CLARINA Beauty" />
+            </div>
+            <div class="form-group">
+              <label for="prodOrigin">Origin Badge</label>
+              <input type="text" id="prodOrigin" placeholder="Made in Turkey" />
+            </div>
+            <div class="form-group">
+              <label for="prodCategory">Category</label>
+              <input type="text" id="prodCategory" list="categorySuggestions" placeholder="Hair Care" />
+              <datalist id="categorySuggestions">
+                <option value="Hair Care"></option>
+                <option value="Skincare & Cosmetics"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="prodSku">SKU</label>
+              <input type="text" id="prodSku" placeholder="MCF-HCO-001" />
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">Selling Price (PKR) *</label>
+              <input type="number" id="prodPrice" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="prodComparePrice">Compare-at Price (PKR)</label>
+              <input type="number" id="prodComparePrice" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="prodStock">Stock Quantity *</label>
+              <input type="number" id="prodStock" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="prodSubtitle">Subtitle</label>
+              <input type="text" id="prodSubtitle" placeholder="200ml • Rich in Vitamin E" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prodShortDesc">Short Description</label>
+            <textarea id="prodShortDesc" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prodFullDesc">Full Description</label>
+            <textarea id="prodFullDesc" rows="4"></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prodBadges">Badges (one per line)</label>
+              <textarea id="prodBadges" rows="3" placeholder="100% Natural&#10;Made in Turkey"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="prodHowTo">How to Use Steps (one per line)</label>
+              <textarea id="prodHowTo" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Current Images (click &times; to remove, or upload new files below)</label>
+            <div id="prodExistingImages" class="existing-images-strip"></div>
+            <label for="prodImageFiles" style="margin-top:8px;">Upload Product Images</label>
+            <input type="file" id="prodImageFiles" multiple accept="image/*" />
+          </div>
+
+          <div class="form-checks">
+            <label><input type="checkbox" id="prodActive" checked /> Visible on Storefront (Active)</label>
+            <label><input type="checkbox" id="prodFeatured" /> Featured Spotlight Product</label>
+          </div>
+
+          <div id="productFormError" class="alert-error hidden"></div>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn-outline" id="cancelProductBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="toast hidden"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

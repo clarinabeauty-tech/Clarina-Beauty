@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLARINA Beauty — Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/store.css" />
+</head>
+<body>
+  <!-- Slim Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <span id="announcementText">
+      Free Delivery All Over Pakistan on Orders Over Rs. 3,000 • Cash on Delivery Available
+    </span>
+  </div>
+
+  <!-- Minimal Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="CLARINA Beauty Home">
+        <img src="/imges/logo.jpeg" alt="CLARINA" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#categories">Categories</a>
+        <a href="#catalog">All Products</a>
+        <button type="button" class="nav-link-btn" id="openTrackOrderNav">Track Order</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+            aria-label="Search products"
+          />
+        </div>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-menu-panel hidden" id="mobileMenuPanel">
+      <div class="container mobile-menu-inner">
+        <div class="mobile-search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="mobileSearchInput"
+            placeholder="Search products..."
+            aria-label="Search products on mobile"
+          />
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#categories" class="mobile-nav-item">Categories</a>
+          <a href="#catalog" class="mobile-nav-item">All Products</a>
+          <button type="button" class="mobile-nav-item mobile-nav-btn" id="openTrackOrderMobile">Track Order</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Banner Carousel -->
+    <section class="hero-section" aria-label="Promotional Banners">
+      <div class="container">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slides" id="heroSlides"></div>
+          <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous Banner">&#10094;</button>
+          <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next Banner">&#10095;</button>
+          <div class="hero-dots" id="heroDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Categories: Hair Care & Skin Care -->
+    <section class="categories-section" id="categories" aria-label="Shop by Category">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <h2>Shop by Category</h2>
+            <span class="catalog-meta">Choose a category to explore</span>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card" data-category="Hair Care" tabindex="0" role="button" aria-label="Shop Hair Care">
+            <div class="category-media">
+              <img src="/imges/bananer%201.jpg" alt="Hair Care" />
+            </div>
+            <div class="category-body">
+              <div>
+                <h3>Hair Care</h3>
+                <span class="category-count" id="countHairCare">0 Products</span>
+              </div>
+              <span class="category-arrow">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="category-card" data-category="Skin Care" tabindex="0" role="button" aria-label="Shop Skin Care">
+            <div class="category-media">
+              <img src="/imges/banaer2.jpg" alt="Skin Care" />
+            </div>
+            <div class="category-body">
+              <div>
+                <h3>Skin Care</h3>
+                <span class="category-count" id="countSkinCare">0 Products</span>
+              </div>
+              <span class="category-arrow">&rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Products Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <h2>All Products</h2>
+            <span class="catalog-meta" id="catalogCount">Showing products</span>
+          </div>
+          <div class="catalog-filters" id="catalogFilters">
+            <button type="button" class="cat-filter-pill active" data-category="All">All</button>
+            <button type="button" class="cat-filter-pill" data-category="Hair Care">Hair Care</button>
+            <button type="button" class="cat-filter-pill" data-category="Skin Care">Skin Care</button>
+          </div>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="/imges/logo.jpeg" alt="CLARINA Beauty" class="footer-logo" />
+        <p>Authentic natural hair care &amp; skin care essentials delivered across Pakistan.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#catalog">All Products</a></li>
+          <li><button type="button" class="footer-link-btn" id="openTrackOrderFooter">Track Order</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <p>WhatsApp: <strong id="footerWhatsapp1">03040007365</strong> / <strong id="footerWhatsapp2">03210007365</strong></p>
+        <p>Cash on Delivery available nationwide</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CLARINA Beauty</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal (Opens when clicking a product) -->
+  <div class="modal-backdrop product-modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-label="Product Details">
+    <div class="modal-card product-modal-card">
+      <div class="modal-header product-modal-header">
+        <button type="button" class="back-btn" id="closeProductModalBtn">&larr; Back to Products</button>
+        <button type="button" class="icon-close" id="closeProductModalX" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body product-modal-body">
+        <div id="productDetailContainer" class="product-detail-card"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-backdrop hidden" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Product Image Zoom Viewer">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title" id="lightboxTitle">Product Gallery</div>
+        <div class="lightbox-controls">
+          <button type="button" id="lightboxZoomOut" title="Zoom Out">&minus;</button>
+          <span id="lightboxZoomLevel">100%</span>
+          <button type="button" id="lightboxZoomIn" title="Zoom In">+</button>
+          <button type="button" id="lightboxZoomReset" title="Reset Zoom">Reset</button>
+          <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="lightbox-body">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+        <div class="lightbox-stage" id="lightboxStage">
+          <img id="lightboxImg" src="" alt="Enlarged product view" draggable="false" />
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+      </div>
+
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="shipping-progress-wrap" id="shippingProgressWrap">
+      <p id="shippingProgressText"></p>
+      <div class="shipping-bar"><div class="shipping-bar-fill" id="shippingBarFill"></div></div>
+    </div>
+
+    <div class="drawer-items" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">Rs. 0</strong>
+      </div>
+      <div class="summary-line">
+        <span>Delivery</span>
+        <strong id="cartDelivery">Rs. 200</strong>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-card checkout-card">
+      <div class="modal-header">
+        <div>
+          <h3>Checkout</h3>
+          <small>Cash on Delivery &amp; Online Payments</small>
+        </div>
+        <button type="button" class="icon-close" id="closeCheckoutBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="checkoutFormWrap" class="checkout-layout">
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" required placeholder="e.g. Ayesha Khan" />
+              </div>
+              <div class="form-group">
+                <label for="custPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="custPhone" required placeholder="e.g. 03001234567" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="custCity">City *</label>
+                <input
+                  type="text"
+                  id="custCity"
+                  list="pakistanCities"
+                  required
+                  placeholder="Lahore, Karachi, Islamabad..."
+                />
+                <datalist id="pakistanCities">
+                  <option value="Lahore"></option>
+                  <option value="Karachi"></option>
+                  <option value="Islamabad"></option>
+                  <option value="Rawalpindi"></option>
+                  <option value="Faisalabad"></option>
+                  <option value="Multan"></option>
+                  <option value="Peshawar"></option>
+                  <option value="Quetta"></option>
+                  <option value="Sialkot"></option>
+                  <option value="Gujranwala"></option>
+                  <option value="Hyderabad"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label for="custEmail">Email (Optional)</label>
+                <input type="email" id="custEmail" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="custAddress">Delivery Address *</label>
+              <textarea
+                id="custAddress"
+                rows="2"
+                required
+                placeholder="House No, Street, Sector/Block, Near Landmark"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method *</label>
+              <select id="paymentMethod">
+                <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                <option value="JazzCash / Easypaisa">JazzCash / Easypaisa</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes">Note (Optional)</label>
+              <input type="text" id="orderNotes" placeholder="Delivery instructions..." />
+            </div>
+
+            <div class="form-error hidden" id="checkoutError"></div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="placeOrderSubmitBtn">
+              Place Order
+            </button>
+          </form>
+
+          <div class="checkout-summary-box">
+            <h4>Order Summary</h4>
+            <div id="checkoutItemsList" class="checkout-items-list"></div>
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">Rs. 0</span>
+            </div>
+            <div class="summary-line">
+              <span>Delivery</span>
+              <span id="checkoutDelivery">Rs. 0</span>
+            </div>
+            <div class="summary-line total">
+              <span>Total</span>
+              <strong id="checkoutTotal">Rs. 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Confirmation State -->
+        <div id="orderConfirmationBox" class="order-confirmation hidden">
+          <div class="success-check">&#10003;</div>
+          <h3>Order Confirmed</h3>
+          <p>Order ID: <strong id="confirmedOrderId">CLR-1001</strong></p>
+          <p class="confirm-subtext">
+            We will confirm your parcel shortly on WhatsApp or phone.
+          </p>
+          <div class="confirm-details" id="confirmedOrderSummary"></div>
+          <div class="confirm-actions">
+            <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" id="confirmWhatsappLink">
+              Message on WhatsApp
+            </a>
+            <button type="button" class="btn btn-secondary" id="continueShoppingBtn">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-backdrop hidden" id="trackModal" role="dialog" aria-modal="true" aria-label="Track Order">
+    <div class="modal-card track-card">
+      <div class="modal-header">
+        <h3>Track Order</h3>
+        <button type="button" class="icon-close" id="closeTrackBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="trackForm" class="track-form">
+          <input
+            type="text"
+            id="trackQueryInput"
+            placeholder="Order ID (e.g. CLR-1001) or Phone Number"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Track</button>
+        </form>
+        <div id="trackResults" class="track-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>
