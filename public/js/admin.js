@@ -164,7 +164,8 @@
         (o.id || '').toLowerCase().includes(q) ||
         (o.customerName || '').toLowerCase().includes(q) ||
         (o.phone || '').toLowerCase().includes(q) ||
-        (o.city || '').toLowerCase().includes(q)
+        (o.city || '').toLowerCase().includes(q) ||
+        (o.address || '').toLowerCase().includes(q)
       );
     });
     renderOrdersTable(list, $('allOrdersTable'), false);
@@ -184,6 +185,7 @@
             <th>Order ID</th>
             <th>Customer</th>
             <th>City &amp; Phone</th>
+            <th>Complete Address</th>
             <th>Items</th>
             <th>Total</th>
             <th>Status</th>
@@ -197,10 +199,17 @@
               (o) => `
             <tr>
               <td><strong>${escapeHtml(o.id)}</strong></td>
-              <td>${escapeHtml(o.customerName)}</td>
+              <td>
+                <div>${escapeHtml(o.customerName)}</div>
+                ${o.email ? `<small style="color:var(--muted);">${escapeHtml(o.email)}</small>` : ''}
+              </td>
               <td>
                 <div>${escapeHtml(o.city)}</div>
                 <small style="color:var(--muted);">${escapeHtml(o.phone)}</small>
+              </td>
+              <td style="min-width:190px;max-width:260px;white-space:normal;line-height:1.4;">
+                <div>${escapeHtml(o.address || '—')}</div>
+                ${o.notes ? `<small style="color:var(--muted);">Note: ${escapeHtml(o.notes)}</small>` : ''}
               </td>
               <td>${o.items.map((i) => `${escapeHtml(i.title)} &times;${i.quantity}`).join('<br>')}</td>
               <td><strong>${formatMoney(o.total)}</strong><br><small style="color:var(--muted);">${escapeHtml(
@@ -252,6 +261,7 @@
         <div style="background:var(--bg);padding:12px;border-radius:10px;font-size:13.5px;">
           <div><strong>Customer:</strong> ${escapeHtml(o.customerName)}</div>
           <div><strong>Phone:</strong> ${escapeHtml(o.phone)}</div>
+          ${o.email ? `<div><strong>Email:</strong> ${escapeHtml(o.email)}</div>` : ''}
           <div><strong>Address:</strong> ${escapeHtml(o.address)}, ${escapeHtml(o.city)}</div>
           <div><strong>Payment:</strong> ${escapeHtml(o.paymentMethod)}</div>
           ${o.notes ? `<div><strong>Customer Note:</strong> ${escapeHtml(o.notes)}</div>` : ''}
