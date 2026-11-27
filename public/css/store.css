@@ -352,14 +352,14 @@ body {
   background: #fff;
 }
 
-/* 2 Categories: Hair Care & Skin Care */
+/* Categories: Hair Care, Skin Care & Cosmetics */
 .categories-section {
   padding: 32px 0 28px;
 }
 
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -1536,6 +1536,117 @@ body {
   color: var(--text);
 }
 
+/* Dedicated Product Detail Page */
+.pdp-page-main {
+  padding: 28px 0 64px;
+  min-height: 60vh;
+}
+
+.pdp-page-topbar {
+  margin-bottom: 22px;
+}
+
+.pdp-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pdp-page-back:hover {
+  background: #fff;
+  border-color: var(--accent);
+}
+
+/* Big Coming Soon Modal */
+.coming-soon-card {
+  width: min(540px, 100%);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.coming-soon-header {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 22px;
+}
+
+.coming-soon-badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.coming-soon-body {
+  text-align: center;
+  padding: 34px 28px 36px;
+}
+
+.coming-soon-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coming-soon-body h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.coming-soon-body p {
+  margin: 0 auto 24px;
+  max-width: 420px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.coming-soon-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.site-footer a.btn-whatsapp,
+.footer-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.site-footer a.btn-whatsapp:hover,
+.footer-whatsapp-btn:hover {
+  color: #fff;
+}
+
 /* Minimal Footer */
 .site-footer {
   background: var(--surface);
@@ -1689,32 +1800,40 @@ body {
     padding: 8px 11px;
   }
 
-  /* Hero */
+  /* Hero: full edge-to-edge left-to-right & bigger on mobile */
   .hero-section {
-    padding: 14px 0 8px;
+    padding: 0 0 10px;
+  }
+  .hero-section .container {
+    width: 100%;
+    max-width: 100%;
   }
   .hero-carousel {
-    border-radius: 12px;
+    border-radius: 0;
   }
   .hero-slide img {
-    max-height: 240px;
+    width: 100%;
+    min-height: 290px;
+    height: 64vw;
+    max-height: 440px;
+    object-fit: cover;
   }
   .hero-arrow {
-    width: 30px;
-    height: 30px;
-    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
   }
   .hero-arrow.prev {
-    left: 8px;
+    left: 10px;
   }
   .hero-arrow.next {
-    right: 8px;
+    right: 10px;
   }
   .hero-dots {
-    bottom: 8px;
+    bottom: 10px;
   }
 
-  /* 2 Categories side-by-side on mobile */
+  /* Categories on mobile (2 cols + 3rd full width) */
   .categories-section {
     padding: 20px 0 18px;
   }
@@ -1726,7 +1845,11 @@ body {
     font-size: 20px;
   }
   .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+  .category-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .category-card {
     border-radius: 12px;

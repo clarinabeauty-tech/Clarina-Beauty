@@ -483,6 +483,10 @@ app.get('/', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
+app.get('/product', (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'product.html'));
+});
+
 app.get('/admin', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });

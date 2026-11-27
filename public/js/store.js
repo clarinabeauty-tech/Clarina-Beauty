@@ -62,8 +62,14 @@
     if (!category || category === 'All') return true;
     const pCat = (product.category || '').toLowerCase();
     if (category === 'Hair Care') return pCat.includes('hair');
-    if (category === 'Skin Care') return pCat.includes('skin') || pCat.includes('cosmetic');
+    if (category === 'Skin Care') return pCat.includes('skin');
+    if (category === 'Cosmetics') return pCat.includes('cosmetic');
     return pCat === category.toLowerCase();
+  }
+
+  function openProductPage(productId) {
+    if (!productId) return;
+    window.location.href = `/product.html?id=${encodeURIComponent(productId)}`;
   }
 
   async function loadStore() {
@@ -81,13 +87,20 @@
       renderCatalog();
       updateCartUI();
 
-      if (state.activeProduct) {
-        const refreshed = state.products.find((p) => p.id === state.activeProduct.id);
-        if (refreshed) {
-          state.activeProduct = refreshed;
-          if (!$('productModal')?.classList.contains('hidden')) {
-            renderProductDetail();
-          }
+      const pdpPageEl = $('pdpPageContainer');
+      if (pdpPageEl) {
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get('id');
+        const found = targetId
+          ? state.products.find((p) => p.id === targetId)
+          : state.products[0];
+        if (found) {
+          state.activeProduct = found;
+          document.title = `${found.title} — ${state.settings.storeName || 'CLARINA Beauty'}`;
+          renderProductDetail();
+        } else {
+          pdpPageEl.innerHTML =
+            '<div class="empty-catalog"><strong>Product not found</strong><p>This item may no longer be available.</p><a href="/" class="btn btn-primary" style="margin-top:12px;">Back to Store</a></div>';
         }
       }
     } catch (err) {
@@ -97,6 +110,11 @@
         grid.innerHTML =
           '<div class="empty-catalog">Unable to load products right now. Please refresh.</div>';
       }
+      const pdpPageEl = $('pdpPageContainer');
+      if (pdpPageEl) {
+        pdpPageEl.innerHTML =
+          '<div class="empty-catalog">Unable to load product right now. Please refresh.</div>';
+      }
     }
   }
 
@@ -104,15 +122,21 @@
     if (state.settings.announcement && $('announcementText')) {
       $('announcementText').textContent = state.settings.announcement;
     }
-    const w1 = state.settings.whatsappPrimary || '03040007365';
-    const w2 = state.settings.whatsappSecondary || '03210007365';
-    if ($('footerWhatsapp1')) $('footerWhatsapp1').textContent = w1;
-    if ($('footerWhatsapp2')) $('footerWhatsapp2').textContent = w2;
+    const w1 = (state.settings.whatsappPrimary || '03040007365').replace(/[^0-9]/g, '').replace(/^0/, '92');
+    if ($('footerWhatsappBtn')) {
+      const msg = encodeURIComponent('Assalam o Alaikum CLARINA Beauty! I have a question about your products.');
+      $('footerWhatsappBtn').href = `https://wa.me/${w1}?text=${msg}`;
+    }
+    if ($('comingSoonWhatsappBtn')) {
+      const msg = encodeURIComponent('Assalam o Alaikum CLARINA Beauty! Please notify me when your Cosmetics collection launches.');
+      $('comingSoonWhatsappBtn').href = `https://wa.me/${w1}?text=${msg}`;
+    }
   }
 
   function updateCategoryCounts() {
     const hairCount = state.products.filter((p) => matchesCategory(p, 'Hair Care')).length;
     const skinCount = state.products.filter((p) => matchesCategory(p, 'Skin Care')).length;
+    const cosmeticsCount = state.products.filter((p) => matchesCategory(p, 'Cosmetics')).length;
 
     if ($('countHairCare')) {
       $('countHairCare').textContent = `${hairCount} Product${hairCount === 1 ? '' : 's'}`;
@@ -122,9 +146,38 @@
         ? `${skinCount} Product${skinCount === 1 ? '' : 's'}`
         : 'Coming Soon';
     }
+    if ($('countCosmetics')) {
+      $('countCosmetics').textContent = cosmeticsCount
+        ? `${cosmeticsCount} Product${cosmeticsCount === 1 ? '' : 's'}`
+        : 'Coming Soon';
+    }
+  }
+
+  function openComingSoonModal() {
+    const modal = $('comingSoonModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeComingSoonModal() {
+    const modal = $('comingSoonModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    if ($('imageLightbox')?.classList.contains('hidden')) {
+      document.body.style.overflow = '';
+    }
   }
 
   function selectCategory(categoryName, scrollToCatalog = false) {
+    if (categoryName === 'Cosmetics') {
+      const cosmeticsCount = state.products.filter((p) => matchesCategory(p, 'Cosmetics')).length;
+      if (cosmeticsCount === 0) {
+        openComingSoonModal();
+        return;
+      }
+    }
+
     state.activeCategory = categoryName || 'All';
     document.querySelectorAll('.cat-filter-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.category === state.activeCategory);
@@ -171,7 +224,7 @@
     slidesEl.querySelectorAll('.hero-slide').forEach((slide) => {
       slide.addEventListener('click', () => {
         const pid = slide.dataset.target;
-        if (pid) openProductModal(pid);
+        if (pid) openProductPage(pid);
       });
     });
 
@@ -211,27 +264,9 @@
     }
   }
 
-  // ================= PRODUCT DETAIL MODAL =================
-  function openProductModal(productId) {
-    const found = state.products.find((p) => p.id === productId);
-    if (!found) return;
-    state.activeProduct = found;
-    state.activeImageIndex = 0;
-    state.activeTab = 'description';
-    renderProductDetail();
-    $('productModal').classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeProductModal() {
-    $('productModal')?.classList.add('hidden');
-    if ($('imageLightbox')?.classList.contains('hidden')) {
-      document.body.style.overflow = '';
-    }
-  }
-
+  // ================= PRODUCT DETAIL VIEW =================
   function renderProductDetail() {
-    const container = $('productDetailContainer');
+    const container = $('pdpPageContainer') || $('productDetailContainer');
     if (!container) return;
 
     const p = state.activeProduct;
@@ -397,14 +432,12 @@
     $('pdpAddToCart')?.addEventListener('click', () => {
       const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
       addToCart(p.id, qty);
-      closeProductModal();
       openCartDrawer();
     });
 
     $('pdpBuyNow')?.addEventListener('click', () => {
       const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
       addToCart(p.id, qty);
-      closeProductModal();
       openCheckoutModal();
     });
 
@@ -437,7 +470,7 @@
 
   function closeLightbox() {
     $('imageLightbox').classList.add('hidden');
-    if ($('productModal')?.classList.contains('hidden')) {
+    if ($('comingSoonModal')?.classList.contains('hidden') ?? true) {
       document.body.style.overflow = '';
     }
   }
@@ -539,13 +572,13 @@
     grid.querySelectorAll('.product-card').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.add-prod-btn')) return;
-        openProductModal(card.dataset.id);
+        openProductPage(card.dataset.id);
       });
       card.addEventListener('keydown', (e) => {
         if (e.target.closest('.add-prod-btn')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openProductModal(card.dataset.id);
+          openProductPage(card.dataset.id);
         }
       });
     });
@@ -774,11 +807,14 @@
       btn.addEventListener('click', () => selectCategory(btn.dataset.category, false));
     });
 
-    // Product Modal
-    $('closeProductModalBtn')?.addEventListener('click', closeProductModal);
-    $('closeProductModalX')?.addEventListener('click', closeProductModal);
-    $('productModal')?.addEventListener('click', (e) => {
-      if (e.target === $('productModal')) closeProductModal();
+    // Coming Soon Modal (Cosmetics)
+    $('closeComingSoonBtn')?.addEventListener('click', closeComingSoonModal);
+    $('comingSoonExploreBtn')?.addEventListener('click', () => {
+      closeComingSoonModal();
+      selectCategory('Hair Care', true);
+    });
+    $('comingSoonModal')?.addEventListener('click', (e) => {
+      if (e.target === $('comingSoonModal')) closeComingSoonModal();
     });
 
     $('openCartBtn')?.addEventListener('click', openCartDrawer);
@@ -920,8 +956,8 @@
         if (e.key === 'ArrowLeft') $('lightboxPrev')?.click();
         return;
       }
-      if (e.key === 'Escape' && !$('productModal')?.classList.contains('hidden')) {
-        closeProductModal();
+      if (e.key === 'Escape' && $('comingSoonModal') && !$('comingSoonModal').classList.contains('hidden')) {
+        closeComingSoonModal();
       }
     });
 
